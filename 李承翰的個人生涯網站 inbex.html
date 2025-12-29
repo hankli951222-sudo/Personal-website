@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李承翰 | 護理專業與生涯發展</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; scroll-behavior: smooth; }
+        .page-content { display: none; }
+        .page-content.active { display: block; animation: slideIn 0.5s ease-out forwards; }
+        
+        /* 動畫效果 */
+        @keyframes slideIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+
+        .nav-active { background-color: #f8fafc; color: #2563eb; border-left: 4px solid #2563eb; }
+        .skill-tag { @apply px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-md font-medium; }
+        .goal-card { @apply bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm transition-all hover:shadow-md; }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-[#fcfcfc] text-slate-900">
+
+    <!-- 側邊導覽列 -->
+    <aside class="hidden lg:flex flex-col w-72 h-screen fixed left-0 top-0 bg-white border-r border-slate-100 z-50">
+        <div class="p-10">
+            <h1 class="text-2xl font-black text-slate-900 tracking-tighter">李承翰<span class="text-blue-600">.</span></h1>
+            <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-[0.2em] font-bold">Nursing & Philosophy</p>
+        </div>
+        <nav class="flex-1 px-6 space-y-1">
+            <button onclick="showPage('home')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:text-slate-900 transition-all" data-page="home">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i> <span class="text-sm font-medium">首頁 / Overview</span>
+            </button>
+            <button onclick="showPage('about')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:text-slate-900 transition-all" data-page="about">
+                <i data-lucide="user" class="w-4 h-4"></i> <span class="text-sm font-medium">關於我 / Philosophy</span>
+            </button>
+            <button onclick="showPage('learning')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:text-slate-900 transition-all" data-page="learning">
+                <i data-lucide="book-open" class="w-4 h-4"></i> <span class="text-sm font-medium">歷程反思 / Reflections</span>
+            </button>
+            <button onclick="showPage('skills')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:text-slate-900 transition-all" data-page="skills">
+                <i data-lucide="layers" class="w-4 h-4"></i> <span class="text-sm font-medium">專業能力 / Competency</span>
+            </button>
+            <button onclick="showPage('goals')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:text-slate-900 transition-all" data-page="goals">
+                <i data-lucide="compass" class="w-4 h-4"></i> <span class="text-sm font-medium">生涯規劃 / Roadmap</span>
+            </button>
+            <button onclick="showPage('contact')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:text-slate-900 transition-all" data-page="contact">
+                <i data-lucide="mail" class="w-4 h-4"></i> <span class="text-sm font-medium">聯絡我 / Contact</span>
+            </button>
+        </nav>
+        <div class="p-10 border-t border-slate-50 text-[11px] text-slate-400 leading-relaxed">
+            YZU Nursing | Year 1<br>Future Professional Nurse
+        </div>
+    </aside>
+
+    <!-- 主要內容 -->
+    <main class="lg:ml-72 p-8 md:p-16 max-w-6xl pb-32">
+        
+        <!-- 首頁 -->
+        <section id="home" class="page-content active">
+            <div class="pt-20 pb-10">
+                <div class="inline-block px-4 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-bold tracking-widest uppercase mb-6 animate-fadeIn">
+                    Future Nursing Professional
+                </div>
+                <h2 class="text-6xl md:text-8xl font-black text-slate-900 tracking-tighter mb-8 leading-none animate-slideIn delay-1">
+                    Bridge the <span class="text-blue-600">Care</span><br>with Science.
+                </h2>
+                <p class="text-xl text-slate-500 max-w-2xl font-light leading-relaxed mb-12 animate-slideIn delay-2">
+                    我是李承翰，元智大學護理系學生。我將數理資優班的邏輯實證注入護理照護，致力於成為一位具備科學深度與人文溫度的智慧護理人才。
+                </p>
+                <div class="flex flex-wrap gap-4 animate-fadeIn" style="animation-delay: 0.8s;">
+                    <button onclick="showPage('goals')" class="px-8 py-4 bg-slate-900 text-white rounded-full font-bold hover:bg-blue-600 transition-all flex items-center gap-2 group">
+                        查看未來規劃 <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <button onclick="showPage('contact')" class="px-8 py-4 border border-slate-200 rounded-full font-bold hover:bg-slate-50 transition-all">
+                        與我聯絡
+                    </button>
+                </div>
+                <div class="mt-24 grid grid-cols-3 gap-8 opacity-40 animate-fadeIn" style="animation-delay: 1.2s;">
+                    <div class="h-px bg-slate-200"></div>
+                    <div class="h-px bg-slate-200"></div>
+                    <div class="h-px bg-slate-200"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 關於我 -->
+        <section id="about" class="page-content">
+            <div class="space-y-16">
+                <header>
+                    <span class="text-blue-600 font-bold tracking-widest text-xs uppercase">Philosophy & Identity</span>
+                    <h2 class="text-4xl font-black mt-2">核心特質與個人哲學</h2>
+                </header>
+                <div class="grid md:grid-cols-12 gap-8 items-start">
+                    <div class="md:col-span-4 space-y-6">
+                        <div class="bg-white p-2 rounded-[2.5rem] border border-slate-100 shadow-xl overflow-hidden">
+                            <div class="aspect-square bg-slate-50 rounded-[2rem] flex items-center justify-center overflow-hidden">
+                                <img src="https://i.meee.com.tw/xqiUHu8.jpg" alt="李承翰照片" class="profile-img">
+                            </div>
+                        </div>
+                        <div class="bg-blue-600 text-white p-8 rounded-[2rem] shadow-lg">
+                            <h4 class="text-xs font-bold uppercase tracking-widest opacity-80 mb-4">Quick Fact</h4>
+                            <p class="text-lg leading-relaxed font-medium">「不怕生的心態與熱情，是能主動引領群眾的罕見特質。」</p>
+                            <p class="mt-4 text-xs opacity-70">— 高中化學老師評價</p>
+                        </div>
+                    </div>
+                    <div class="md:col-span-8 space-y-10">
+                        <div class="space-y-4">
+                            <h3 class="text-2xl font-bold flex items-center gap-3">
+                                <span class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-sm font-black">01</span>
+                                軍事色彩下的獨立與調和
+                            </h3>
+                            <p class="text-slate-600 leading-relaxed text-sm ml-11">
+                                成長於軍職家庭，父母皆曾服役。嚴謹家風培養了我理性處理事務的能力。經歷過國小前由母親照顧、國中後轉由父親陪伴的特殊歷程，讓我發展出高度獨立性，並在團隊中扮演靈魂角色「調和劑」。
+                            </p>
+                        </div>
+                        <div class="space-y-4">
+                            <h3 class="text-2xl font-bold flex items-center gap-3">
+                                <span class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-sm font-black">02</span>
+                                數理邏輯與人文關懷的交匯
+                            </h3>
+                            <p class="text-slate-600 leading-relaxed text-sm ml-11">
+                                作為花中數資班學生，我內化了科學實證的思維。護理對我而言並非純粹感性，而是需要強大邏輯去過濾資訊與數據分類。我將以數理的嚴謹對待病徵，以對人的熱情提供照護。
+                            </p>
+                        </div>
+                        <div class="space-y-4">
+                            <h3 class="text-2xl font-bold flex items-center gap-3">
+                                <span class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-sm font-black">03</span>
+                                觀察細膩：照顧鼠婦的耐心
+                            </h3>
+                            <p class="text-slate-600 leading-relaxed text-sm ml-11">
+                                生活中我有著細膩的觀察力，像是「照顧鼠婦」這類需要耐心與環境細緻覺察的興趣，讓我能以同樣的耐心守護病患，發現微小的生理變化。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 歷程反思 (恢復完整版) -->
+        <section id="learning" class="page-content">
+            <div class="space-y-16">
+                <header>
+                    <span class="text-blue-600 font-bold tracking-widest text-xs uppercase">Evidence-Based Reflection</span>
+                    <h2 class="text-4xl font-black mt-2">關鍵事件與專業轉化</h2>
+                </header>
+
+                <div class="grid gap-8">
+                    <!-- 事件一 -->
+                    <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center"><i data-lucide="microscope" class="w-6 h-6"></i></div>
+                            <h3 class="text-2xl font-bold">花中數資班：科學邏輯的內化</h3>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-10 text-sm">
+                            <div class="space-y-4">
+                                <span class="px-3 py-1 bg-slate-100 text-slate-500 rounded-full text-[10px] font-bold uppercase">具體經歷</span>
+                                <p class="text-slate-600 leading-relaxed">
+                                    主導「蛾蚋與小白菜共生之可能性」及「磁力對螞蟻影響」等自主學習與科展項目。擔任數資班成果發表會的攝影組與機動組長，負責統籌現場突發狀況與流程記錄。
+                                </p>
+                            </div>
+                            <div class="space-y-4 border-l border-slate-100 pl-10">
+                                <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-bold uppercase">專業轉化</span>
+                                <p class="text-slate-600 leading-relaxed">
+                                    學會了「擷取節點、編織成網」。未來在臨床診斷時，我能快速整合病徵數據，進行實證導向（EBN）的照護決策，將雜亂訊息結構化，提升臨床判斷的精準度。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 事件二 -->
+                    <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center"><i data-lucide="users" class="w-6 h-6"></i></div>
+                            <h3 class="text-2xl font-bold">童軍小隊長：服務正義與資源分配</h3>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-10 text-sm">
+                            <div class="space-y-4">
+                                <span class="px-3 py-1 bg-slate-100 text-slate-500 rounded-full text-[10px] font-bold uppercase">具體經歷</span>
+                                <p class="text-slate-600 leading-relaxed">
+                                    擔任音比沙服務學習課程第一小隊隊長，執行跨區志工列車任務。負責統籌馬祖、北海岸物資發放與小組服務協調，並在傳承營中擔任設備組副組長。
+                                </p>
+                            </div>
+                            <div class="space-y-4 border-l border-slate-100 pl-10">
+                                <span class="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-[10px] font-bold uppercase">專業轉化</span>
+                                <p class="text-slate-600 leading-relaxed">
+                                    深刻反思社會與人之間的不公平。護理對我而言是實踐社會正義，將專業照護帶給弱勢與資源匱乏者。我學會了如何在高壓的志工服務中維持正義與效率的平衡。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 事件三 -->
+                    <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center"><i data-lucide="music" class="w-6 h-6"></i></div>
+                            <h3 class="text-2xl font-bold">熱音與辯論幹部：動態協作與應變</h3>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-10 text-sm">
+                            <div class="space-y-4">
+                                <span class="px-3 py-1 bg-slate-100 text-slate-500 rounded-full text-[10px] font-bold uppercase">具體經歷</span>
+                                <p class="text-slate-600 leading-relaxed">
+                                    擔任熱音社環衛長與活動機動組人員，負責跨校聯合成發的人流控管與場務應急。同時參與辯論社活動擔任正方二辯，訓練臨場思辨能力。
+                                </p>
+                            </div>
+                            <div class="space-y-4 border-l border-slate-100 pl-10">
+                                <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-[10px] font-bold uppercase">專業轉化</span>
+                                <p class="text-slate-600 leading-relaxed">
+                                    護理職場瞬息萬變，這份機動性讓我能快速適應急診或重症單位的快節奏。辯論經驗則幫助我在醫護溝通與家屬說明時，能以清晰邏輯與溫暖口吻達成共識。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 專業能力 (恢復完整版) -->
+        <section id="skills" class="page-content">
+            <div class="space-y-16">
+                <header>
+                    <span class="text-blue-600 font-bold tracking-widest text-xs uppercase">Core Competencies</span>
+                    <h2 class="text-4xl font-black mt-2">專業技術與跨域能力</h2>
+                </header>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm hover:border-blue-200 transition-all">
+                        <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-6">
+                            <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">臨床評估與實證執行</h4>
+                        <div class="space-y-4">
+                            <p class="text-sm text-slate-500 leading-relaxed">
+                                精準執行生理指標監測。具備臨床壓瘡預防評估能力，並能實踐「30 度斜側臥位」等實證護理措施，追求護理品質的極致。
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-tag">實證護理 (EBN)</span>
+                                <span class="skill-tag">臨床精準度</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm hover:border-blue-200 transition-all">
+                        <div class="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600 mb-6">
+                            <i data-lucide="database" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">學術資訊分類與統整</h4>
+                        <div class="space-y-4">
+                            <p class="text-sm text-slate-500 leading-relaxed">
+                                具備卓越的學術文化資本，能熟練運用圖書館與學術數據庫（PubMed/CINAHL）進行資訊過濾與統整，輔助醫療決策。
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-tag">學術數據分析</span>
+                                <span class="skill-tag">資訊分類</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm hover:border-blue-200 transition-all">
+                        <div class="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 mb-6">
+                            <i data-lucide="monitor" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">多媒體與教案製作</h4>
+                        <div class="space-y-4">
+                            <p class="text-sm text-slate-500 leading-relaxed">
+                                具備簡報製作與影音企劃能力，能製作高品質衛教影片，並整合 AI 應用技術（如失智症溝通介面開發）。
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-tag">衛教企劃</span>
+                                <span class="skill-tag">AI 數位整合</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm hover:border-blue-200 transition-all">
+                        <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center text-red-600 mb-6">
+                            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">基礎急救與安全</h4>
+                        <div class="space-y-4">
+                            <p class="text-sm text-slate-500 leading-relaxed">
+                                源自多年童軍訓練，具備紮實的基礎急救自保能力與危機處理應變，確保在現場照護時能維持環境與生命安全。
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-tag">急救能力</span>
+                                <span class="skill-tag">危機應變</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 生涯規劃 (恢復完整版) -->
+        <section id="goals" class="page-content">
+            <div class="space-y-16">
+                <header>
+                    <span class="text-blue-600 font-bold tracking-widest text-xs uppercase">Future Roadmap</span>
+                    <h2 class="text-4xl font-black mt-2">生涯目標與未來規劃</h2>
+                </header>
+
+                <div class="space-y-10">
+                    <div class="goal-card">
+                        <div class="flex flex-col md:flex-row gap-10">
+                            <div class="md:w-1/3 space-y-4">
+                                <span class="text-xs font-bold text-blue-600 uppercase tracking-[0.2em]">Phase 01</span>
+                                <h3 class="text-3xl font-black">初期目標：<br>專業自主與責任</h3>
+                                <p class="text-sm text-slate-400 font-medium italic">大學在校期間</p>
+                            </div>
+                            <div class="md:w-2/3 space-y-6">
+                                <div class="bg-blue-50/50 p-6 rounded-2xl border-l-4 border-blue-600">
+                                    <h4 class="font-bold mb-2">學術卓越與經濟獨立</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        設定 GPA 3.0 以上為底線，目標穩定獲得<span class="text-blue-600 font-bold">亞東醫院獎助學金</span>。這不僅是為了職涯接軌，更是為了實踐經濟獨立，從受助者轉變為家庭的支柱與守護者。
+                                    </p>
+                                </div>
+                                <div class="bg-slate-50 p-6 rounded-2xl">
+                                    <h4 class="font-bold mb-2">國際視野與醫療創新</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        計畫爭取出國研習，將國外照護模式與科技工具結合。已規劃投入英語檢定（如多益或雅思）並參與校內科技研發社團，將理論轉化為實作數據。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="goal-card">
+                        <div class="flex flex-col md:flex-row gap-10">
+                            <div class="md:w-1/3 space-y-4">
+                                <span class="text-xs font-bold text-emerald-600 uppercase tracking-[0.2em]">Phase 02</span>
+                                <h3 class="text-3xl font-black">中期目標：<br>深耕臨床與研發</h3>
+                                <p class="text-sm text-slate-400 font-medium italic">畢業後 5-8 年</p>
+                            </div>
+                            <div class="md:w-2/3 space-y-6">
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    進入亞東醫院後，目標定在「專科護理師 (NP)」與「智慧研發」雙軌並行。我希望在最短時間累積急重症資歷並取得 NP 證照。同時利用病房實務經驗，開發並測試對臨床真正有幫助的科技輔具。
+                                </p>
+                                <div class="flex gap-4">
+                                    <div class="flex-1 p-4 bg-emerald-50 rounded-xl text-xs text-emerald-700 font-bold text-center">取得 NP 證照</div>
+                                    <div class="flex-1 p-4 bg-emerald-50 rounded-xl text-xs text-emerald-700 font-bold text-center">推動臨床科技研發</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="goal-card">
+                        <div class="flex flex-col md:flex-row gap-10">
+                            <div class="md:w-1/3 space-y-4">
+                                <span class="text-xs font-bold text-blue-600 uppercase tracking-[0.2em]">Final Phase</span>
+                                <h3 class="text-3xl font-black">長期目標：<br>找尋真我與韌性</h3>
+                                <p class="text-sm text-slate-400 font-medium italic">職涯後期</p>
+                            </div>
+                            <div class="md:w-2/3 space-y-6">
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    建立個人價值坐標。透過學習「存在主義」，由我的選擇來定義我是誰。我將致力於心理韌性的鍛鍊，並透過「奧德賽計畫」測試多種生活路徑，確保自己始終處於「充分活著」的狀態。
+                                </p>
+                                <div class="p-4 border border-blue-100 rounded-xl bg-blue-50/20 text-xs text-blue-600 italic">
+                                    「存在先於本質，由我定義這名護理師的價值。」
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 聯絡我 -->
+        <section id="contact" class="page-content">
+            <div class="max-w-xl mx-auto py-20 text-center space-y-8">
+                <header>
+                    <span class="text-blue-600 font-bold tracking-widest text-xs uppercase">Contact</span>
+                    <h2 class="text-4xl font-black mt-2">與我聯絡</h2>
+                </header>
+                <div class="bg-white p-12 rounded-[3.5rem] shadow-sm border border-slate-100 space-y-6">
+                    <p class="text-slate-500">期待與您的交流與分享。</p>
+                    <a href="mailto:hankli951222@gmail.com" class="block text-2xl font-bold text-slate-900 hover:text-blue-600 transition-colors">
+                        hankli951222@gmail.com
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 行動導覽列 -->
+    <div class="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/90 backdrop-blur-md px-6 py-4 rounded-full flex gap-8 z-50 shadow-2xl">
+        <button onclick="showPage('home')" class="text-white/60 hover:text-white transition-colors"><i data-lucide="home" class="w-5 h-5"></i></button>
+        <button onclick="showPage('about')" class="text-white/60 hover:text-white transition-colors"><i data-lucide="user" class="w-5 h-5"></i></button>
+        <button onclick="showPage('learning')" class="text-white/60 hover:text-white transition-colors"><i data-lucide="book-open" class="w-5 h-5"></i></button>
+        <button onclick="showPage('goals')" class="text-white/60 hover:text-white transition-colors"><i data-lucide="compass" class="w-5 h-5"></i></button>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('nav-active'));
+            
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                const btn = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
+                if (btn) btn.classList.add('nav-active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
